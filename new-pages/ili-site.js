@@ -47,6 +47,7 @@
   };
 
   const BRAND_HTML = '<span class="brand-mark">И<span class="lambda-hack"><span class="lambda-hack__dom">Л</span></span>И</span>';
+  const HEADER_LOGO_HTML = '<img class="site-header__logo-img" src="/new-pages/logo-long.svg" alt="" width="76" height="22">';
 
   const SOCIAL_ITEMS = [
     { label: "Telegram", href: "https://t.me/ILI_inc", icon: "/new-pages/assets/3201a000d848858c631bac1a.svg" },
@@ -78,7 +79,7 @@
             </svg>
           </button>
           <a class="site-header__logo" href="/new-main/" aria-label="ИЛИ — Главная">
-            ${BRAND_HTML}
+            ${HEADER_LOGO_HTML}
             ${currentLabel ? `<span class="site-header__sub">${currentLabel}</span>` : ""}
           </a>
         </div>
@@ -108,7 +109,7 @@
     drawer.innerHTML = `
       <div class="site-drawer__top">
         <a class="site-header__logo" href="/new-main/" aria-label="ИЛИ — Главная">
-          ${BRAND_HTML}
+          ${HEADER_LOGO_HTML}
           ${currentLabel ? `<span class="site-header__sub">${currentLabel}</span>` : ""}
         </a>
         <form method="dialog">

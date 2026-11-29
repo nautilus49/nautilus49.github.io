@@ -311,18 +311,23 @@ a {
 
 .site-header__logo {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
   color: var(--ink);
+}
+
+.site-header__logo-img {
+  display: block;
+  height: 22px;
+  width: auto;
+  flex-shrink: 0;
 }
 
 .site-header__sub {
   font-size: 13px;
   font-weight: 500;
+  line-height: 1;
   color: var(--muted-light);
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -1568,6 +1573,10 @@ html:has(.site-drawer[open]) {
 }
 
 @media (max-width: 600px) {
+  .site-header__logo-img {
+    height: 19px;
+  }
+
   .site-header__sub {
     display: none;
   }
