@@ -1,0 +1,270 @@
+/* Стили страницы информации (дополняют ili-site.css) */
+
+/* Тёмный вводный экран с навигацией по разделам */
+.info-hero {
+  background: var(--dark-bg);
+  color: var(--white);
+  padding-block: clamp(44px, 6vw, 72px);
+}
+
+.info-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.info-hero__lead {
+  margin: 0;
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--type-lead);
+  line-height: 1.55;
+}
+
+.info-hero__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.info-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--type-small);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.info-pill:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+/* Двухколоночная сетка разделов */
+.info-section {
+  padding-top: clamp(48px, 6vw, 72px);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.info-section + .info-section {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(40px, 5vw, 60px);
+}
+
+.info-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.info-split__head {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.info-cards--stack {
+  grid-template-columns: 1fr;
+}
+
+.info-block-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 28px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.info-block-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-body);
+  line-height: 1.55;
+}
+
+.info-split__note {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+/* Контакты и реквизиты */
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.contact-link:hover {
+  color: var(--accent);
+}
+
+.requisites-list {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 0;
+}
+
+.requisites-list div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--type-small);
+}
+
+.requisites-list dt {
+  color: var(--muted);
+}
+
+.requisites-list dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Правовые документы */
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.doc-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius-media);
+  background: var(--surface);
+  text-decoration: none;
+  font-size: var(--type-body);
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 160ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.doc-card:hover {
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.doc-card__meta {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.info-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+/* Адаптив */
+@media (max-width: 960px) {
+  .info-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .info-split__head {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .info-hero {
+    padding-block: 28px 34px;
+  }
+
+  .info-hero__inner {
+    gap: 14px;
+  }
+
+  .info-hero__nav {
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .info-pill {
+    min-height: 34px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  .info-section {
+    padding-top: 32px;
+  }
+
+  .info-section + .info-section {
+    margin-top: 32px;
+  }
+
+  .info-split {
+    gap: 16px;
+  }
+
+  .info-split__head {
+    gap: 8px;
+  }
+
+  .info-cards,
+  .docs-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .info-block-card {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  .doc-card {
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 15px;
+  }
+
+  .requisites-list div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .requisites-list dd {
+    text-align: left;
+  }
+}
