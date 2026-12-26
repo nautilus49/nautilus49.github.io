@@ -47,7 +47,7 @@
 .info-pill:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--white);
+  color: var(--accent-ink, var(--white));
 }
 
 /* Двухколоночная сетка разделов */

@@ -4,13 +4,24 @@
   /* Цвета тарифов */
   --tier-start: #5b5b62;
   --tier-start-soft: rgba(91, 91, 98, 0.11);
-  --tier-care: #f6520f;
-  --tier-care-soft: rgba(246, 82, 15, 0.12);
-  --tier-family: #255899;
-  --tier-family-soft: rgba(37, 88, 153, 0.12);
-  --tier-family-bg: #152236;
-  --tier-family-light: #7cb3ff;
-  --tier-family-light-soft: rgba(124, 179, 255, 0.18);
+  --tier-care: var(--accent);
+  --tier-care-soft: var(--accent-soft);
+  --tier-family: #4a6400;
+  --tier-family-soft: rgba(194, 244, 70, 0.28);
+  --tier-family-bg: #c2f446;
+  --tier-family-ink: #111113;
+  --tier-family-muted: rgba(17, 17, 19, 0.78);
+  --tier-family-badge-bg: rgba(17, 17, 19, 0.1);
+  --tier-family-divider: rgba(17, 17, 19, 0.14);
+  --tier-family-card-border: rgba(17, 17, 19, 0.08);
+  --tier-family-shadow: rgba(194, 244, 70, 0.38);
+  --tier-family-cta-bg: #111113;
+  --tier-family-cta-hover: #27272a;
+  --tier-family-cta-ink: #ffffff;
+  --tier-family-light: #c2f446;
+  --tier-family-light-soft: rgba(194, 244, 70, 0.18);
+  --tier-family-border: rgba(194, 244, 70, 0.62);
+  --tier-family-tint: #f8feea;
 }
 
 /* Тёмный вводный экран */
@@ -53,7 +64,7 @@
   width: min(100%, 420px);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(246, 82, 15, 0.22), rgba(246, 82, 15, 0) 70%);
+  background: radial-gradient(closest-side, var(--accent-glow, rgba(246, 82, 15, 0.22)), transparent 70%);
   pointer-events: none;
 }
 
@@ -95,15 +106,15 @@
 
 .plan-card--care {
   background: var(--white);
-  border-color: rgba(246, 82, 15, 0.42);
-  box-shadow: 0 14px 36px -16px rgba(246, 82, 15, 0.16);
+  border-color: var(--accent-border, rgba(246, 82, 15, 0.42));
+  box-shadow: 0 14px 36px -16px var(--accent-shadow, rgba(246, 82, 15, 0.16));
 }
 
 .plan-card--family {
   background: var(--tier-family-bg);
-  border-color: rgba(124, 179, 255, 0.22);
-  color: var(--white);
-  box-shadow: 0 18px 44px -18px rgba(21, 34, 54, 0.45);
+  border-color: var(--tier-family-card-border);
+  color: var(--tier-family-ink);
+  box-shadow: 0 18px 44px -18px var(--tier-family-shadow);
 }
 
 .plan-card__badge {
@@ -127,8 +138,8 @@
 }
 
 .plan-card--family .plan-card__badge {
-  background: var(--tier-family-light-soft);
-  color: var(--tier-family-light);
+  background: var(--tier-family-badge-bg);
+  color: var(--tier-family-ink);
 }
 
 .plan-card__name {
@@ -144,7 +155,7 @@
 }
 
 .plan-card--family .plan-card__name {
-  color: var(--white);
+  color: var(--tier-family-ink);
 }
 
 .plan-card__desc {
@@ -155,7 +166,7 @@
 }
 
 .plan-card--family .plan-card__desc {
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--tier-family-muted);
 }
 
 .plan-card__price {
@@ -173,13 +184,15 @@
 }
 
 .plan-card--family .plan-card__cta {
-  background: var(--white);
-  color: var(--tier-family-bg);
+  background: var(--tier-family-cta-bg);
+  border-color: var(--tier-family-cta-bg);
+  color: var(--tier-family-cta-ink);
 }
 
 .plan-card--family .plan-card__cta:hover {
-  background: var(--tier-family-light);
-  color: var(--tier-family-bg);
+  background: var(--tier-family-cta-hover);
+  border-color: var(--tier-family-cta-hover);
+  color: var(--tier-family-cta-ink);
 }
 
 .plan-card__divider {
@@ -190,7 +203,7 @@
 }
 
 .plan-card--family .plan-card__divider {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--tier-family-divider);
 }
 
 .plan-card__features {
@@ -205,7 +218,7 @@
 }
 
 .plan-card--family .plan-card__features {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--tier-family-ink);
 }
 
 .plan-card__features li {
@@ -227,7 +240,7 @@
 }
 
 .plan-card--family .plan-card__check {
-  color: var(--tier-family-light);
+  color: var(--tier-family-ink);
 }
 
 .plans-footnote {
@@ -383,13 +396,13 @@
 }
 
 .tier-pill--care {
-  background: rgba(246, 82, 15, 0.2);
-  color: #ff8e5e;
+  background: var(--accent-pill-bg, rgba(246, 82, 15, 0.2));
+  color: var(--accent-pill-ink, #ff8e5e);
 }
 
 .tier-pill--family {
-  background: rgba(124, 179, 255, 0.2);
-  color: #93c1ff;
+  background: var(--tier-family-light-soft);
+  color: var(--tier-family-light);
 }
 
 .sub-screens-grid {
@@ -435,13 +448,13 @@
 }
 
 .example-card--care {
-  border: 1.5px solid rgba(246, 82, 15, 0.32);
-  background: #fffaf7;
+  border: 1.5px solid var(--accent-border-soft, rgba(246, 82, 15, 0.32));
+  background: var(--accent-tint, #fffaf7);
 }
 
 .example-card--family {
-  border: 1.5px solid rgba(37, 88, 153, 0.28);
-  background: #f4f8fd;
+  border: 1.5px solid var(--tier-family-border);
+  background: var(--tier-family-tint);
 }
 
 .example-card__tag {
